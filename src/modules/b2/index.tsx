@@ -9,7 +9,7 @@ import { motion, useInView } from "framer-motion";
 export default function B2() {
   const [selectedTitle, setSelectedTitle] = useState("title1");
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "0px" });
+  const isInView = useInView(ref, { once: true, margin: "20px" });
   return (
     <motion.div
       ref={ref}
