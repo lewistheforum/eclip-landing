@@ -53,12 +53,18 @@ export default function B3() {
         animate={isInView ? { y: 0, opacity: 1 } : {}}
         transition={{ duration: 1, ease: "easeIn" }}
         id="focus"
-        className="flex mb-10"
+        className="hidden lg:flex mb-10"
       >
         <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
           INVESTMENT FOCUS
         </div>
       </motion.div>
+
+      <div id="focus" className="lg:hidden flex mb-10">
+        <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
+          INVESTMENT FOCUS
+        </div>
+      </div>
       {/* DESKTOP  */}
       <div className="hidden lg:grid grid-cols-2 gap-5">
         <div className="flex flex-col gap-5">

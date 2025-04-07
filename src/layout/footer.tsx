@@ -5,6 +5,7 @@ import logo from "../../public/head/logo.png";
 import x from "../../public/foot/x.png";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import Link from "next/link";
 
 const Footer = () => {
   const scrollToSection = (sectionId: string) => {
@@ -93,6 +94,22 @@ const Footer = () => {
             >
               Investment Process
             </div>
+          </div>
+          <div className="flex flex-row justify-center items-center space-x-4 lg:space-x-7 text-[#18181B] mt-5 text-sm lg:text-base">
+            <Link
+              href="/privacy-policy"
+              target="_blank"
+              className="cursor-pointer text-center"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/term-and-conditions"
+              target="_blank"
+              className="cursor-pointer text-center"
+            >
+              Term And Conditions
+            </Link>
           </div>
         </motion.div>
         <motion.div

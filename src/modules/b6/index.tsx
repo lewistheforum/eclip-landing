@@ -47,22 +47,33 @@ export default function B6() {
         animate={isInView ? { y: 0, opacity: 1 } : {}}
         transition={{ duration: 1, ease: "easeIn" }}
         id="process"
-        className="flex mb-10"
+        className="hidden lg:flex mb-10"
       >
         <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
           INVESTMENT PROCESS
         </div>
       </motion.div>
+
+      <div id="process" className="lg:hidden flex mb-10">
+        <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
+          INVESTMENT PROCESS
+        </div>
+      </div>
       <motion.div
         ref={ref}
         initial={{ y: 30, opacity: 0 }}
         animate={isInView ? { y: 0, opacity: 1 } : {}}
         transition={{ duration: 1, ease: "easeIn" }}
-        className="text-[#101012] text-lg lg:text-2xl"
+        className="hidden lg:flex text-[#101012] text-lg lg:text-2xl"
       >
         We employ a rigorous yet founder-friendly approach to evaluating
         opportunities and supporting our portfolio companies.
       </motion.div>
+
+      <div className="lg:hidden flex text-[#101012] text-lg lg:text-2xl">
+        We employ a rigorous yet founder-friendly approach to evaluating
+        opportunities and supporting our portfolio companies.
+      </div>
       {/* DESKTOP  */}
       <div className="hidden lg:flex flex-col gap-5 mt-10">
         {items.map((item, index) => (
