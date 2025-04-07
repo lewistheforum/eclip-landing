@@ -5,6 +5,9 @@ import logo from "../../public/head/logo.png";
 import x from "../../public/foot/x.png";
 
 const Footer = () => {
+  const scrollToSection = (sectionId: string) => {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+  };
   return (
     <div className="text-black pt-20">
       <div className="flex flex-col justify-center items-center px-6 lg:px-32 pt-8 border-t border-[#D4D4D8]">
@@ -30,14 +33,44 @@ const Footer = () => {
         </div>
         <div className="flex flex-col lg:flex-row justify-center items-center space-x-7 text-[#18181B] mt-5 mb-5 font-semibold text-lg">
           <div className="flex flex-row justify-center items-center space-x-4 lg:space-x-7 text-[#18181B] mt-5 text-sm lg:text-base">
-            <div>Mission statement</div>
-            <div>Our Story</div>
-            <div>Investment Focus</div>
+            <div
+              className="cursor-pointer"
+              onClick={() => scrollToSection("mission")}
+            >
+              Mission statement
+            </div>
+            <div
+              className="cursor-pointer"
+              onClick={() => scrollToSection("story")}
+            >
+              Our Story
+            </div>
+            <div
+              className="cursor-pointer"
+              onClick={() => scrollToSection("focus")}
+            >
+              Investment Focus
+            </div>
           </div>
           <div className="flex flex-row justify-center items-center space-x-4 lg:space-x-7 text-[#18181B] mt-5 text-sm lg:text-base">
-            <div>Our Investment</div>
-            <div>Team</div>
-            <div>Investment Process</div>
+            <div
+              className="cursor-pointer"
+              onClick={() => scrollToSection("investment")}
+            >
+              Our Investment
+            </div>
+            <div
+              className="cursor-pointer"
+              onClick={() => scrollToSection("team")}
+            >
+              Team
+            </div>
+            <div
+              className="cursor-pointer"
+              onClick={() => scrollToSection("process")}
+            >
+              Investment Process
+            </div>
           </div>
         </div>
         <div

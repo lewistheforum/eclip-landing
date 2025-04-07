@@ -70,7 +70,7 @@ export const BackgroundBeamsWithCollision = ({
     <div
       ref={parentRef}
       className={cn(
-        "h-full md:h-[100vh] bg-gradient-to-b from-[#F4F4F5] to-[#F4F4F5] relative w-full justify-center overflow-hidden",
+        "h-full md:h-full bg-gradient-to-b from-[#F4F4F5] to-[#F4F4F5] relative w-full justify-center overflow-hidden",
         // h-screen if you want bigger
         className
       )}
@@ -114,7 +114,7 @@ const CollisionMechanism = React.forwardRef<
       repeatDelay?: number;
     };
   }
->(({ parentRef, containerRef, beamOptions = {} }, ref) => {
+>(({ parentRef, containerRef, beamOptions = {} }) => {
   const beamRef = useRef<HTMLDivElement>(null);
   const [collision, setCollision] = useState<{
     detected: boolean;

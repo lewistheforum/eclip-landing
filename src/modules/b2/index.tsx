@@ -10,7 +10,7 @@ export default function B2() {
   return (
     <div className="text-white grid grid-cols-1 lg:grid-cols-12 gap-7 px-6 lg:px-32 mt-20 lg:mt-40">
       <div className="col-span-12 lg:col-span-7">
-        <div className="flex rounded-md mb-7">
+        <div id="story" className="flex rounded-md mb-7">
           <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
             OUR STORY
           </div>

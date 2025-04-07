@@ -23,29 +23,27 @@ export default function B3() {
     },
     {
       logo: i2,
-      title: "Web3 Infrastructure",
+      title: "Decentralized Protocols",
       content:
-        "We invest in foundational protocols building the backbone of tomorrow's internet, including Layer 1 & 2 solutions, interoperability protocols, and decentralized storage networks.",
+        "Our portfolio spans DeFi primitives, DAO infrastructure, and identity solutions that enable a more open and user-controlled digital economy.",
     },
     {
       logo: i3,
-      title: "Web3 Infrastructure",
+      title: "Network Infrastructure",
       content:
-        "We invest in foundational protocols building the backbone of tomorrow's internet, including Layer 1 & 2 solutions, interoperability protocols, and decentralized storage networks.",
+        "We back teams creating the critical networking, computation, and privacy-preserving technologies required for a robust decentralized ecosystem.",
     },
     {
       logo: i4,
-      title: "Web3 Infrastructure",
+      title: "Developer Tools",
       content:
-        "We invest in foundational protocols building the backbone of tomorrow's internet, including Layer 1 & 2 solutions, interoperability protocols, and decentralized storage networks.",
+        "Empowering builders with the frameworks, security solutions, and infrastructure services needed to accelerate Web3 adoption.",
     },
   ];
 
-  let swiperInstance: SwiperCore | null = null;
-
   return (
     <div className="text-white px-6 lg:px-32 mt-20 lg:mt-40">
-      <div className="flex mb-10">
+      <div id="focus" className="flex mb-10">
         <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
           INVESTMENT FOCUS
         </div>
@@ -53,7 +51,7 @@ export default function B3() {
       {/* DESKTOP  */}
       <div className="hidden lg:grid grid-cols-2 gap-5">
         <div className="flex flex-col gap-5">
-          <div className="border border-[#A1A1AA] rounded-xl p-5 text-">
+          <div className="border border-[#A1A1AA] rounded-xl p-5 h-[300px] text-">
             <div className="mb-7">
               <Image
                 src={i1}
@@ -68,11 +66,11 @@ export default function B3() {
             </div>
             <div className="text-[#71717A] text-xl">
               We invest in foundational protocols building the backbone of
-              tomorrow's internet, including Layer 1 & 2 solutions,
+              tomorrow&apos;s internet, including Layer 1 & 2 solutions,
               interoperability protocols, and decentralized storage networks.
             </div>
           </div>
-          <div className="border border-[#A1A1AA] rounded-xl p-5 text-">
+          <div className="border border-[#A1A1AA] rounded-xl p-5 h-[300px] text-">
             <div className="mb-7">
               <Image
                 src={i3}
@@ -83,17 +81,17 @@ export default function B3() {
               />
             </div>
             <div className="text-[#18181B] text-3xl font-semibold mb-5">
-              Web3 Infrastructure
+              Decentralized Protocols
             </div>
             <div className="text-[#71717A] text-xl">
-              We invest in foundational protocols building the backbone of
-              tomorrow's internet, including Layer 1 & 2 solutions,
-              interoperability protocols, and decentralized storage networks.
+              Our portfolio spans DeFi primitives, DAO infrastructure, and
+              identity solutions that enable a more open and user-controlled
+              digital economy.
             </div>
           </div>
         </div>
         <div className="flex flex-col gap-5">
-          <div className="border border-[#A1A1AA] rounded-xl p-5 text-">
+          <div className="border border-[#A1A1AA] rounded-xl p-5 h-[300px] text-">
             <div className="mb-7">
               <Image
                 src={i2}
@@ -104,15 +102,15 @@ export default function B3() {
               />
             </div>
             <div className="text-[#18181B] text-3xl font-semibold mb-5">
-              Web3 Infrastructure
+              Network Infrastructure
             </div>
             <div className="text-[#71717A] text-xl">
-              We invest in foundational protocols building the backbone of
-              tomorrow's internet, including Layer 1 & 2 solutions,
-              interoperability protocols, and decentralized storage networks.
+              We back teams creating the critical networking, computation, and
+              privacy-preserving technologies required for a robust
+              decentralized ecosystem.
             </div>
           </div>{" "}
-          <div className="border border-[#A1A1AA] rounded-xl p-5 text-">
+          <div className="border border-[#A1A1AA] rounded-xl p-5 h-[300px] text-">
             <div className="mb-7">
               <Image
                 src={i4}
@@ -123,12 +121,11 @@ export default function B3() {
               />
             </div>
             <div className="text-[#18181B] text-3xl font-semibold mb-5">
-              Web3 Infrastructure
+              Developer Tools
             </div>
             <div className="text-[#71717A] text-xl">
-              We invest in foundational protocols building the backbone of
-              tomorrow's internet, including Layer 1 & 2 solutions,
-              interoperability protocols, and decentralized storage networks.
+              Empowering builders with the frameworks, security solutions, and
+              infrastructure services needed to accelerate Web3 adoption.
             </div>
           </div>
         </div>
@@ -136,7 +133,7 @@ export default function B3() {
       {/* MOBILE  */}
       <div className="lg:hidden flex">
         <Swiper
-          onSwiper={(swiper) => (swiperInstance = swiper)}
+          // onSwiper={(swiper) => (swiperInstance = swiper)}
           effect={"coverflow"}
           grabCursor={true}
           centeredSlides={true}
@@ -160,11 +157,11 @@ export default function B3() {
             bulletActiveClass: "swiper-pagination-bullet-active bg-white",
           }}
           modules={[Pagination, Navigation, Autoplay]}
-          className="w-full lg:w-[100%] h-[400px]"
+          className="w-full lg:w-[100%] h-[420px]"
         >
           {items.map((book, index) => (
             <SwiperSlide key={index} className="">
-              <div className="border border-[#A1A1AA] rounded-xl p-5 text-">
+              <div className="border border-[#A1A1AA] rounded-xl p-5 h-[380px]">
                 <div className="mb-7">
                   <Image
                     src={book.logo}

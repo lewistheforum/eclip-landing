@@ -1,11 +1,5 @@
 "use client";
 
-import Image from "next/image";
-import i1 from "../../../public/body/b3-i1.png";
-import i2 from "../../../public/body/b3-i2.png";
-import i3 from "../../../public/body/b3-i3.png";
-import i4 from "../../../public/body/b3-i4.png";
-
 export default function B6() {
   const items = [
     {
@@ -16,32 +10,32 @@ export default function B6() {
     },
     {
       number: 2,
-      title: "Initial Assessment",
+      title: "Founder Meeting",
       content:
-        "Reviews your pitch deck, project documentation, and technical architecture within 2 weeks of submission.",
+        "If your project aligns with our investment thesis, we'll invite you to present to our investment team for a deep dive discussion.",
     },
     {
       number: 3,
-      title: "Initial Assessment",
+      title: "Technical Diligence",
       content:
-        "Reviews your pitch deck, project documentation, and technical architecture within 2 weeks of submission.",
+        "Our technical partners conduct a thorough evaluation of your technology, code quality, security practices, and scalability potential.",
     },
     {
       number: 4,
-      title: "Initial Assessment",
+      title: "Market & Tokenomics Analysis",
       content:
-        "Reviews your pitch deck, project documentation, and technical architecture within 2 weeks of submission.",
+        "We analyze your target market, competitive landscape, go-to-market strategy & tokenomics (if applicable).",
     },
     {
       number: 5,
-      title: "Initial Assessment",
+      title: "Partnership & Terms",
       content:
-        "Reviews your pitch deck, project documentation, and technical architecture within 2 weeks of submission.",
+        "Our investment committee makes the final decision, and we work with you to structure terms that align incentives for long-term success.",
     },
   ];
   return (
     <div className="text-white px-6 lg:px-32 mt-20 lg:mt-40">
-      <div className="flex mb-10">
+      <div id="process" className="flex mb-10">
         <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
           INVESTMENT PROCESS
         </div>

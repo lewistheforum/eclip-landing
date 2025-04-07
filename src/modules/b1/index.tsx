@@ -7,16 +7,17 @@ export default function B1() {
   return (
     <div className="text-white grid grid-cols-1 lg:grid-cols-12 gap-7 px-6 lg:px-32 mt-10 mb-10">
       <div className="col-span-12 lg:col-span-7">
-        <div className="flex rounded-md mb-7">
+        <div id="mission" className="flex rounded-md mb-7">
           <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
             MISSION STATEMENT
           </div>
         </div>
         <div className="text-[#27272A] text-lg lg:text-3xl mb-6 mr-0 lg:mr-20 font-medium">
-          At Eclip Foundation, we're pioneering the decentralized digital
+          At Eclip Foundation, we&apos;re pioneering the decentralized digital
           infrastructure revolution. We identify, fund, and scale protocols that
-          reimagine the internet's core architecture—creating a permissionless,
-          user-owned ecosystem where innovation thrives without gatekeepers.
+          reimagine the internet&apos;s core architecture—creating a
+          permissionless, user-owned ecosystem where innovation thrives without
+          gatekeepers.
         </div>
         <div className="text-[#27272A] text-base   lg:text-2xl">
           <div>Key Metrics</div>

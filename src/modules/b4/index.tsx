@@ -30,7 +30,10 @@ export default function B4() {
   const [selectedOption, setSelectedOption] = useState("option1");
   return (
     <div className="text-white px-6 lg:px-32 mb-10 mt-20 lg:mt-40">
-      <div className="flex justify-start lg:justify-center items-center mb-10">
+      <div
+        id="investment"
+        className="flex justify-start lg:justify-center items-center mb-10"
+      >
         <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
           OUR INVESTMENT
         </div>
@@ -77,7 +80,7 @@ export default function B4() {
           <>
             {/* // DESKTOP */}
             <div className="hidden lg:grid grid-cols-3 gap-5 mt-10">
-              <div className="relative">
+              <div className="relative hover:scale-105 duration-300 ease-in-out">
                 <Image
                   src={op1i1}
                   alt=""
@@ -86,7 +89,7 @@ export default function B4() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="relative">
+              <div className="relative hover:scale-105 duration-300 ease-in-out">
                 <Image
                   src={op1i2}
                   alt=""
@@ -95,7 +98,7 @@ export default function B4() {
                   className="w-full h-full object-cover"
                 />
               </div>{" "}
-              <div className="relative">
+              <div className="relative hover:scale-105 duration-300 ease-in-out">
                 <Image
                   src={op1i3}
                   alt=""
@@ -132,7 +135,7 @@ export default function B4() {
                   bulletActiveClass: "swiper-pagination-bullet-active bg-white",
                 }}
                 modules={[Pagination, Navigation, Autoplay]}
-                className="w-full lg:w-[100%] h-[550px]"
+                className="w-full lg:w-[100%] h-[520px]"
               >
                 {options1.map((book, index) => (
                   <SwiperSlide key={index} className="">
@@ -155,7 +158,7 @@ export default function B4() {
           <>
             {/* // DESKTOP */}
             <div className="hidden lg:grid grid-cols-3 gap-5 mt-10">
-              <div className="relative">
+              <div className="relative hover:scale-105 duration-300 ease-in-out">
                 <Image
                   src={op2i1}
                   alt=""
@@ -164,7 +167,7 @@ export default function B4() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="relative">
+              <div className="relative hover:scale-105 duration-300 ease-in-out">
                 <Image
                   src={op2i2}
                   alt=""
@@ -173,7 +176,7 @@ export default function B4() {
                   className="w-full h-full object-cover"
                 />
               </div>{" "}
-              <div className="relative">
+              <div className="relative hover:scale-105 duration-300 ease-in-out">
                 <Image
                   src={op2i3}
                   alt=""
@@ -210,7 +213,7 @@ export default function B4() {
                   bulletActiveClass: "swiper-pagination-bullet-active bg-white",
                 }}
                 modules={[Pagination, Navigation, Autoplay]}
-                className="w-full lg:w-[100%] h-[550px]"
+                className="w-full lg:w-[100%] h-[520px]"
               >
                 {options2.map((book, index) => (
                   <SwiperSlide key={index} className="">
@@ -233,7 +236,7 @@ export default function B4() {
           <>
             {/* // DESKTOP */}
             <div className="hidden lg:grid grid-cols-3 gap-5 mt-10">
-              <div className="relative">
+              <div className="relative hover:scale-105 duration-300 ease-in-out">
                 <Image
                   src={op3i1}
                   alt=""
@@ -242,7 +245,7 @@ export default function B4() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="relative">
+              <div className="relative hover:scale-105 duration-300 ease-in-out">
                 <Image
                   src={op3i2}
                   alt=""
@@ -251,7 +254,7 @@ export default function B4() {
                   className="w-full h-full object-cover"
                 />
               </div>{" "}
-              <div className="relative">
+              <div className="relative hover:scale-105 duration-300 ease-in-out">
                 <Image
                   src={op3i3}
                   alt=""
@@ -288,7 +291,7 @@ export default function B4() {
                   bulletActiveClass: "swiper-pagination-bullet-active bg-white",
                 }}
                 modules={[Pagination, Navigation, Autoplay]}
-                className="w-full lg:w-[100%] h-[550px]"
+                className="w-full lg:w-[100%] h-[520px]"
               >
                 {options3.map((book, index) => (
                   <SwiperSlide key={index} className="">

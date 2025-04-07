@@ -6,10 +6,13 @@ import logo from "../../public/head/logo.png";
 import main from "../../public/head/main.jpeg";
 import x from "../../public/foot/x.png";
 import "@/styles/styles.css";
+import FundingApplicationForm from "@/modules/components/form";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-
+  const scrollToSection = (sectionId: string) => {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+  };
   return (
     <div className="text-white">
       <div className="flex flex-row justify-between items-center px-6 lg:px-32 py-5 border-b border-[#D4D4D8]">
@@ -23,12 +26,42 @@ export default function Header() {
           />
         </div>
         <div className="hidden lg:flex flex-row justify-center items-center space-x-7 text-[#18181B] pl-28">
-          <div className="cursor-pointer">Mission statement</div>
-          <div className="cursor-pointer">Our Story</div>
-          <div className="cursor-pointer">Investment Focus</div>
-          <div className="cursor-pointer">Our Investment</div>
-          <div className="cursor-pointer">Team</div>
-          <div className="cursor-pointer">Investment Process</div>
+          <div
+            className="cursor-pointer"
+            onClick={() => scrollToSection("mission")}
+          >
+            Mission statement
+          </div>
+          <div
+            className="cursor-pointer"
+            onClick={() => scrollToSection("story")}
+          >
+            Our Story
+          </div>
+          <div
+            className="cursor-pointer"
+            onClick={() => scrollToSection("focus")}
+          >
+            Investment Focus
+          </div>
+          <div
+            className="cursor-pointer"
+            onClick={() => scrollToSection("investment")}
+          >
+            Our Investment
+          </div>
+          <div
+            className="cursor-pointer"
+            onClick={() => scrollToSection("team")}
+          >
+            Team
+          </div>
+          <div
+            className="cursor-pointer"
+            onClick={() => scrollToSection("process")}
+          >
+            Investment Process
+          </div>
         </div>
         <div className="hidden lg:flex px-8 py-3 bg-[#101012] text-white rounded-xl cursor-pointer">
           Submit Project
@@ -59,7 +92,7 @@ export default function Header() {
               WebkitTextFillColor: "transparent",
             }}
           >
-            Reinventing the Internet's{" "}
+            Reinventing the Internet&apos;s{" "}
           </span>{" "}
           <br className="hidden lg:flex" />
           <span className="text-[#3F3F46]">Core Infrastructure</span>
@@ -80,9 +113,7 @@ export default function Header() {
               FUNDING THE FUTURE
               <br className="lg:hidden flex" /> OF FREE INTERNET
             </div>
-            <div className="px-10 py-3 bg-white rounded-xl text-black text-base lg:text-sm">
-              Contact Us
-            </div>
+            <FundingApplicationForm styleProps="bg-white text-black text-base lg:text-sm" />
           </div>
         </div>
       </div>
@@ -90,12 +121,54 @@ export default function Header() {
       {open && (
         <div className="fixed top-20 left-0 bottom-0 right-0 h-full w-full bg-[#f4f4f5] shadow-md z-20">
           <div className="flex flex-col space-y-5 py-10 px-6 font-normal text-3xl text-black">
-            <div>Mission statement</div>
-            <div>Our Story</div>
-            <div>Investment Focus</div>
-            <div>Our Investment</div>
-            <div>Team</div>
-            <div>Investment Process</div>
+            <div
+              onClick={() => {
+                scrollToSection("mission");
+                setOpen(false);
+              }}
+            >
+              Mission statement
+            </div>
+            <div
+              onClick={() => {
+                scrollToSection("story");
+                setOpen(false);
+              }}
+            >
+              Our Story
+            </div>
+            <div
+              onClick={() => {
+                scrollToSection("focus");
+                setOpen(false);
+              }}
+            >
+              Investment Focus
+            </div>
+            <div
+              onClick={() => {
+                scrollToSection("investment");
+                setOpen(false);
+              }}
+            >
+              Our Investment
+            </div>
+            <div
+              onClick={() => {
+                scrollToSection("team");
+                setOpen(false);
+              }}
+            >
+              Team
+            </div>
+            <div
+              onClick={() => {
+                scrollToSection("process");
+                setOpen(false);
+              }}
+            >
+              Investment Process
+            </div>
           </div>
 
           <div className="flex flex-col justify-start items-start space-y-2 px-6">

@@ -2,15 +2,6 @@
 
 import Image from "next/image";
 import logo from "../../../public/head/logo.png";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import FundingApplicationForm from "../components/form";
 
 export default function B7() {
@@ -49,18 +40,7 @@ export default function B7() {
             internet truly accessible to all.
           </div>
           <div className="flex">
-            <Dialog>
-              <DialogTrigger asChild>
-                <div className="cursor-pointer px-8 py-3 bg-black text-white rounded-md">
-                  Contact Us
-                </div>
-              </DialogTrigger>
-              <DialogContent className="sm:max-w-[825px]">
-                <DialogHeader></DialogHeader>
-                <FundingApplicationForm />
-                <DialogFooter></DialogFooter>
-              </DialogContent>
-            </Dialog>
+            <FundingApplicationForm styleProps="bg-black text-white" />
           </div>
         </div>
       </div>

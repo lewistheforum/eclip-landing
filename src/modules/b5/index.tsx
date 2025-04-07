@@ -10,7 +10,10 @@ import "@/styles/styles.css";
 export default function B5() {
   return (
     <div className="text-white px-6 lg:px-32 mb-10 mt-20 lg:mt-40">
-      <div className="flex justify-start lg:justify-center items-center mb-10">
+      <div
+        id="team"
+        className="flex justify-start lg:justify-center items-center mb-10"
+      >
         <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
           TEAM
         </div>
@@ -18,7 +21,7 @@ export default function B5() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="flex flex-col gap-5">
           <div className="rounded-xl p-0">
-            <div className="relative group">
+            <div className="relative group hover:scale-105 duration-500 ease-in-out">
               <Image
                 src={avt1}
                 alt=""
@@ -37,7 +40,7 @@ export default function B5() {
             </div>
           </div>
           <div className="lg:hidden flex rounded-xl p-0">
-            <div className="relative group">
+            <div className="relative group hover:scale-105 duration-500 ease-in-out">
               <Image
                 src={avt3}
                 alt=""
@@ -56,7 +59,7 @@ export default function B5() {
             </div>
           </div>
           <div className="hidden lg:flex rounded-xl p-0">
-            <div className="relative group  w-full">
+            <div className="relative group hover:scale-105 duration-500 ease-in-out  w-full">
               <Image
                 src={avt2}
                 alt=""
@@ -77,7 +80,7 @@ export default function B5() {
         </div>
         <div className="flex flex-col gap-5">
           <div className="lg:hidden flex rounded-xl p-0">
-            <div className="relative group">
+            <div className="relative group hover:scale-105 duration-500 ease-in-out">
               <Image
                 src={avt2}
                 alt=""
@@ -96,7 +99,7 @@ export default function B5() {
             </div>
           </div>
           <div className="hidden lg:flex rounded-xl p-0">
-            <div className="relative group w-full">
+            <div className="relative group hover:scale-105 duration-500 ease-in-out w-full">
               <Image
                 src={avt3}
                 alt=""
@@ -115,7 +118,7 @@ export default function B5() {
             </div>
           </div>{" "}
           <div className="rounded-xl p-0">
-            <div className="relative group">
+            <div className="relative group hover:scale-105 duration-500 ease-in-out">
               <Image
                 src={avt4}
                 alt=""

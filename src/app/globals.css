@@ -176,7 +176,7 @@
   /* slider */
   --slider-width: 100%;
   --slider-height: 6px;
-  --slider-bg: rgb(82, 82, 82);
+  --slider-bg: #d4d4d8;
   --slider-border-radius: 999px;
   /* level */
   --level-color: linear-gradient(to right, #4d52a3, #c3afd5); /* Gradient */
@@ -225,7 +225,7 @@
   appearance: none;
   width: 12px; /* Visible thumb */
   height: 12px;
-  background: white; /* Customize as needed */
+  background: #5458a6; /* Customize as needed */
   border-radius: 50%;
   cursor: pointer;
   margin-top: -3px; /* Center thumb on track */
