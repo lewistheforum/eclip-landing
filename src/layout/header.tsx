@@ -1,21 +1,34 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import logo from "../../public/head/logo.png";
 import main from "../../public/head/main.jpeg";
 import x from "../../public/foot/x.png";
 import "@/styles/styles.css";
 import FundingApplicationForm from "@/modules/components/form";
+import { motion, useInView } from "framer-motion";
+import { TypingAnimation } from "@/components/ui/typing-animation";
+import { HyperText } from "@/components/ui/hyper";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "0px" });
+
   return (
     <div className="text-white">
-      <div className="flex flex-row justify-between items-center px-6 lg:px-32 py-5 border-b border-[#D4D4D8]">
+      <motion.div
+        ref={ref}
+        initial={{ y: -10, opacity: 0 }}
+        animate={isInView ? { y: 0, opacity: 1 } : {}}
+        transition={{ duration: 1, ease: "easeIn" }}
+        className="flex flex-row justify-between items-center px-6 lg:px-32 py-5 border-b border-[#D4D4D8]"
+      >
         <div>
           <Image
             src={logo}
@@ -79,28 +92,37 @@ export default function Header() {
             <span></span>
           </label>
         </div>
-      </div>
+      </motion.div>
       <div className="flex flex-col justify-center items-center space-y-5 pt-20 pb-10 lg:pb-20">
-        <div className="text-3xl lg:text-7xl text-center">
-          <span
-            className=""
-            style={{
-              backgroundImage: "linear-gradient(to right, #4D52A3, #C3AFD5)",
-              backgroundClip: "text",
-              WebkitBackgroundClip: "text",
-              color: "transparent",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Reinventing the Internet&apos;s{" "}
-          </span>{" "}
+        <motion.div
+          ref={ref}
+          initial={{ y: 20, opacity: 0 }}
+          animate={isInView ? { y: 0, opacity: 1 } : {}}
+          transition={{ duration: 1, ease: "easeIn" }}
+          className="text-center"
+        >
+          <TypingAnimation>Reinventing the Internet&apos;s</TypingAnimation>
           <br className="hidden lg:flex" />
-          <span className="text-[#3F3F46]">Core Infrastructure</span>
-        </div>
-        <div className="text-[#27272A] pb-10 text-center px-6">
+          <span className="text-3xl lg:text-7xl text-[#3F3F46]">
+            Core Infrastructure
+          </span>
+        </motion.div>
+        <motion.div
+          ref={ref}
+          initial={{ y: 20, opacity: 0 }}
+          animate={isInView ? { y: 0, opacity: 1 } : {}}
+          transition={{ duration: 1, ease: "easeIn" }}
+          className="text-[#27272A] pb-10 text-center px-6"
+        >
           Pioneering the decentralized digital infrastructure revolution
-        </div>
-        <div className="relative flex flex-col justify-center items-center space-y-5">
+        </motion.div>
+        <motion.div
+          ref={ref}
+          initial={{ y: 0, opacity: 0 }}
+          animate={isInView ? { y: 0, opacity: 1 } : {}}
+          transition={{ duration: 1, ease: "easeIn" }}
+          className="relative flex flex-col justify-center items-center space-y-5 mx-6"
+        >
           <Image
             src={main}
             alt=""
@@ -109,13 +131,14 @@ export default function Header() {
             className="object-cover rounded-xl"
           />
           <div className="relative pt-28 pb-20 px-12 lg:px-[350px] flex flex-col justify-center items-center space-y-5 text-center">
-            <div className="px-10 py-3 bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] rounded-xl text-white font-bold text-lg lg:text-2xl">
-              FUNDING THE FUTURE
-              <br className="lg:hidden flex" /> OF FREE INTERNET
+            <div className="cursor-default px-3 lg:px-10 py-3 bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] rounded-xl text-white font-bold text-lg lg:text-2xl">
+              {/* FUNDING THE FUTURE
+              <br className="lg:hidden flex" /> OF FREE INTERNET */}
+              <HyperText>FUNDING THE FUTURE OF FREE INTERNET</HyperText>
             </div>
             <FundingApplicationForm styleProps="bg-white text-black text-base lg:text-sm" />
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {open && (

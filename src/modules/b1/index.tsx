@@ -2,10 +2,20 @@
 
 import Image from "next/image";
 import main from "../../../public/body/b1-main.jpeg";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 export default function B1() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "50px" });
   return (
-    <div className="text-white grid grid-cols-1 lg:grid-cols-12 gap-7 px-6 lg:px-32 mt-10 mb-10">
+    <motion.div
+      ref={ref}
+      initial={{ y: 30, opacity: 0 }}
+      animate={isInView ? { y: 0, opacity: 1 } : {}}
+      transition={{ duration: 1, ease: "easeIn" }}
+      className="text-white grid grid-cols-1 lg:grid-cols-12 gap-7 px-6 lg:px-32 mt-10 mb-10"
+    >
       <div className="col-span-12 lg:col-span-7">
         <div id="mission" className="flex rounded-md mb-7">
           <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
@@ -38,6 +48,6 @@ export default function B1() {
           className="w-full h-full object-cover rounded-xl"
         />
       </div>
-    </div>
+    </motion.div>
   );
 }

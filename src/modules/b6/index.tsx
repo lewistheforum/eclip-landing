@@ -1,5 +1,8 @@
 "use client";
 
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+
 export default function B6() {
   const items = [
     {
@@ -33,23 +36,43 @@ export default function B6() {
         "Our investment committee makes the final decision, and we work with you to structure terms that align incentives for long-term success.",
     },
   ];
+
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-1000px" });
   return (
     <div className="text-white px-6 lg:px-32 mt-20 lg:mt-40">
-      <div id="process" className="flex mb-10">
+      <motion.div
+        ref={ref}
+        initial={{ y: 30, opacity: 0 }}
+        animate={isInView ? { y: 0, opacity: 1 } : {}}
+        transition={{ duration: 1, ease: "easeIn" }}
+        id="process"
+        className="flex mb-10"
+      >
         <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
           INVESTMENT PROCESS
         </div>
-      </div>
-      <div className="text-[#101012] text-lg lg:text-2xl">
+      </motion.div>
+      <motion.div
+        ref={ref}
+        initial={{ y: 30, opacity: 0 }}
+        animate={isInView ? { y: 0, opacity: 1 } : {}}
+        transition={{ duration: 1, ease: "easeIn" }}
+        className="text-[#101012] text-lg lg:text-2xl"
+      >
         We employ a rigorous yet founder-friendly approach to evaluating
         opportunities and supporting our portfolio companies.
-      </div>
+      </motion.div>
       {/* DESKTOP  */}
       <div className="hidden lg:flex flex-col gap-5 mt-10">
         {items.map((item, index) => (
-          <div
+          <motion.div
+            ref={ref}
+            initial={{ y: 30, opacity: 0 }}
+            animate={isInView ? { y: 0, opacity: 1 } : {}}
+            transition={{ duration: 1, ease: "easeIn", delay: index * 0.2 }}
             key={index}
-            className="flex flex-row gap-5 border border-[#A1A1AA] text-[#101012] rounded-xl py-3 px-5"
+            className="flex flex-row gap-5 border border-[#A1A1AA] text-[#101012] rounded-xl py-3 px-5 hover:scale-105 transition-transform duration-500 ease-in-out cursor-pointer"
           >
             <div className="flex justify-center items-center">
               <div className="text-xl font-semibold flex py-3 px-5 border border-[#A1A1AA] rounded-full text-[#101012]">
@@ -60,7 +83,7 @@ export default function B6() {
               <div className="text-xl font-semibold mb-2">{item.title}</div>
               <div className="text-lg">{item.content}</div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
       {/* MOBILE  */}

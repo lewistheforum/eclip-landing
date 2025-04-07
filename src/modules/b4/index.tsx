@@ -11,7 +11,7 @@ import op3i1 from "../../../public/body/b4-main7.png";
 import op3i2 from "../../../public/body/b4-main8.png";
 import op3i3 from "../../../public/body/b4-main9.png";
 import "@/styles/styles.css";
-import { useState } from "react";
+import { useRef, useState } from "react";
 // import { Swiper as SwiperCore } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
@@ -19,6 +19,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/effect-coverflow";
+import { motion, useInView } from "framer-motion";
 
 export default function B4() {
   // let swiperInstance: SwiperCore | null = null;
@@ -28,17 +29,29 @@ export default function B4() {
   const options3 = [{ image: op3i1 }, { image: op3i2 }, { image: op3i3 }];
 
   const [selectedOption, setSelectedOption] = useState("option1");
+
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "0px" });
   return (
     <div className="text-white px-6 lg:px-32 mb-10 mt-20 lg:mt-40">
-      <div
+      <motion.div
+        ref={ref}
+        initial={{ y: 30, opacity: 0 }}
+        animate={isInView ? { y: 0, opacity: 1 } : {}}
+        transition={{ duration: 1, ease: "easeIn" }}
         id="investment"
         className="flex justify-start lg:justify-center items-center mb-10"
       >
         <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
           OUR INVESTMENT
         </div>
-      </div>
-      <div>
+      </motion.div>
+      <motion.div
+        ref={ref}
+        initial={{ y: 30, opacity: 0 }}
+        animate={isInView ? { y: 0, opacity: 1 } : {}}
+        transition={{ duration: 1, ease: "easeIn" }}
+      >
         <div className="radio-inputs1 !w-[100%] lg:!w-[50%] mx-auto">
           <label
             className="radio1"
@@ -310,7 +323,7 @@ export default function B4() {
             </div>
           </>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }

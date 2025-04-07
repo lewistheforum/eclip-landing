@@ -3,8 +3,12 @@
 import Image from "next/image";
 import logo from "../../../public/head/logo.png";
 import FundingApplicationForm from "../components/form";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 export default function B7() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "0px" });
   return (
     <div className="text-white my-40">
       <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-5 px-6 lg:px-32">
@@ -17,7 +21,13 @@ export default function B7() {
             className="w-full h-full"
           />
         </div>
-        <div className="text-4xl lg:text-5xl text-left lg:text-center font-semibold">
+        <motion.div
+          ref={ref}
+          initial={{ y: 30, opacity: 0 }}
+          animate={isInView ? { y: 0, opacity: 1 } : {}}
+          transition={{ duration: 1, ease: "easeIn" }}
+          className="text-4xl lg:text-5xl text-left lg:text-center font-semibold"
+        >
           <div
             className="mb-2"
             style={{
@@ -31,8 +41,14 @@ export default function B7() {
             Eclip Foundation{" "}
           </div>{" "}
           <div className="text-black">Innovation Fund</div>
-        </div>
-        <div className="mt-3 lg:mt-10 z-20">
+        </motion.div>
+        <motion.div
+          ref={ref}
+          initial={{ y: 30, opacity: 0 }}
+          animate={isInView ? { y: 0, opacity: 1 } : {}}
+          transition={{ duration: 1, ease: "easeIn" }}
+          className="mt-3 lg:mt-10 z-20"
+        >
           <div className="text-black text-lg lg:text-2xl mb-16 lg:mb-7">
             Eclip empowers visionaries shaping free internet access. We invest
             $5M–$15M in Web3 protocols that democratize digital resources,
@@ -42,7 +58,7 @@ export default function B7() {
           <div className="flex">
             <FundingApplicationForm styleProps="bg-black text-white" />
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

@@ -3,16 +3,27 @@
 import Image from "next/image";
 import logo from "../../public/head/logo.png";
 import x from "../../public/foot/x.png";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 const Footer = () => {
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "0px" });
   return (
     <div className="text-black pt-20">
       <div className="flex flex-col justify-center items-center px-6 lg:px-32 pt-8 border-t border-[#D4D4D8]">
         <div className="flex flex-col justify-center items-center space-y-5">
-          <div className="mb-3">
+          <motion.div
+            ref={ref}
+            initial={{ y: 30, opacity: 0 }}
+            animate={isInView ? { y: 0, opacity: 1 } : {}}
+            transition={{ duration: 1, ease: "easeIn", delay: 0.2 }}
+            className="mb-3"
+          >
             <Image
               src={logo}
               alt=""
@@ -20,8 +31,13 @@ const Footer = () => {
               height={1000}
               className="w-16 h-16"
             />
-          </div>
-          <div>
+          </motion.div>
+          <motion.div
+            ref={ref}
+            initial={{ y: 30, opacity: 0 }}
+            animate={isInView ? { y: 0, opacity: 1 } : {}}
+            transition={{ duration: 1, ease: "easeIn", delay: 0.4 }}
+          >
             <Image
               src={x}
               alt=""
@@ -29,9 +45,15 @@ const Footer = () => {
               height={1000}
               className="w-8 h-8"
             />
-          </div>
+          </motion.div>
         </div>
-        <div className="flex flex-col lg:flex-row justify-center items-center space-x-7 text-[#18181B] mt-5 mb-5 font-semibold text-lg">
+        <motion.div
+          ref={ref}
+          initial={{ y: 30, opacity: 0 }}
+          animate={isInView ? { y: 0, opacity: 1 } : {}}
+          transition={{ duration: 1, ease: "easeIn", delay: 0.6 }}
+          className="flex flex-col lg:flex-row justify-center items-center space-x-7 text-[#18181B] mt-5 mb-5 font-semibold text-lg"
+        >
           <div className="flex flex-row justify-center items-center space-x-4 lg:space-x-7 text-[#18181B] mt-5 text-sm lg:text-base">
             <div
               className="cursor-pointer text-center"
@@ -72,8 +94,12 @@ const Footer = () => {
               Investment Process
             </div>
           </div>
-        </div>
-        <div
+        </motion.div>
+        <motion.div
+          ref={ref}
+          initial={{ y: 30, opacity: 0 }}
+          animate={isInView ? { y: 0, opacity: 1 } : {}}
+          transition={{ duration: 1, ease: "easeIn", delay: 0.8 }}
           className="text-4xl lg:text-9xl font-semibold"
           style={{
             backgroundImage: "linear-gradient(to bottom, #737271, #F4F4F5 85%)",
@@ -84,7 +110,7 @@ const Footer = () => {
           }}
         >
           ECLIP FOUNDATION{" "}
-        </div>
+        </motion.div>
       </div>
     </div>
   );

@@ -3,12 +3,21 @@
 import Image from "next/image";
 import main from "../../../public/body/b2-main.jpeg";
 import "@/styles/styles.css";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 
 export default function B2() {
   const [selectedTitle, setSelectedTitle] = useState("title1");
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "0px" });
   return (
-    <div className="text-white grid grid-cols-1 lg:grid-cols-12 gap-7 px-6 lg:px-32 mt-20 lg:mt-40">
+    <motion.div
+      ref={ref}
+      initial={{ y: 30, opacity: 0 }}
+      animate={isInView ? { y: 0, opacity: 1 } : {}}
+      transition={{ duration: 1, ease: "easeIn" }}
+      className="text-white grid grid-cols-1 lg:grid-cols-12 gap-7 px-6 lg:px-32 mt-20 lg:mt-40"
+    >
       <div className="col-span-12 lg:col-span-7">
         <div id="story" className="flex rounded-md mb-7">
           <div className="bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] px-4 py-2 rounded-md text-xl">
@@ -77,6 +86,6 @@ export default function B2() {
           className="w-full h-full object-cover rounded-xl"
         />
       </div>
-    </div>
+    </motion.div>
   );
 }
