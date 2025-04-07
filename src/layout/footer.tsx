@@ -34,19 +34,19 @@ const Footer = () => {
         <div className="flex flex-col lg:flex-row justify-center items-center space-x-7 text-[#18181B] mt-5 mb-5 font-semibold text-lg">
           <div className="flex flex-row justify-center items-center space-x-4 lg:space-x-7 text-[#18181B] mt-5 text-sm lg:text-base">
             <div
-              className="cursor-pointer"
+              className="cursor-pointer text-center"
               onClick={() => scrollToSection("mission")}
             >
               Mission statement
             </div>
             <div
-              className="cursor-pointer"
+              className="cursor-pointer text-center"
               onClick={() => scrollToSection("story")}
             >
               Our Story
             </div>
             <div
-              className="cursor-pointer"
+              className="cursor-pointer text-center"
               onClick={() => scrollToSection("focus")}
             >
               Investment Focus
@@ -54,19 +54,19 @@ const Footer = () => {
           </div>
           <div className="flex flex-row justify-center items-center space-x-4 lg:space-x-7 text-[#18181B] mt-5 text-sm lg:text-base">
             <div
-              className="cursor-pointer"
+              className="cursor-pointer text-center"
               onClick={() => scrollToSection("investment")}
             >
               Our Investment
             </div>
             <div
-              className="cursor-pointer"
+              className="cursor-pointer text-center"
               onClick={() => scrollToSection("team")}
             >
               Team
             </div>
             <div
-              className="cursor-pointer"
+              className="cursor-pointer text-center"
               onClick={() => scrollToSection("process")}
             >
               Investment Process
