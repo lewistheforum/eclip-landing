@@ -20,10 +20,6 @@ interface FormData {
   dealSize: string;
 }
 
-interface CompleteFormProps {
-  onClose: () => void; // Changed from boolean to function
-}
-
 const FundingApplicationForm = ({ styleProps }: { styleProps: string }) => {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isCompleteOpen, setIsCompleteOpen] = useState(false);

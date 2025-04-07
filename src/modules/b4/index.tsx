@@ -12,7 +12,7 @@ import op3i2 from "../../../public/body/b4-main8.png";
 import op3i3 from "../../../public/body/b4-main9.png";
 import "@/styles/styles.css";
 import { useState } from "react";
-import { Swiper as SwiperCore } from "swiper";
+// import { Swiper as SwiperCore } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -21,7 +21,7 @@ import "swiper/css/pagination";
 import "swiper/css/effect-coverflow";
 
 export default function B4() {
-  let swiperInstance: SwiperCore | null = null;
+  // let swiperInstance: SwiperCore | null = null;
 
   const options1 = [{ image: op1i1 }, { image: op1i2 }, { image: op1i3 }];
   const options2 = [{ image: op2i1 }, { image: op2i2 }, { image: op2i3 }];
@@ -111,7 +111,7 @@ export default function B4() {
             {/* MOBILE  */}
             <div className="lg:hidden flex mt-10">
               <Swiper
-                onSwiper={(swiper) => (swiperInstance = swiper)}
+                // onSwiper={(swiper) => (swiperInstance = swiper)}
                 effect={"coverflow"}
                 grabCursor={true}
                 centeredSlides={true}
@@ -189,7 +189,7 @@ export default function B4() {
             {/* MOBILE  */}
             <div className="lg:hidden flex mt-10">
               <Swiper
-                onSwiper={(swiper) => (swiperInstance = swiper)}
+                // onSwiper={(swiper) => (swiperInstance = swiper)}
                 effect={"coverflow"}
                 grabCursor={true}
                 centeredSlides={true}
@@ -267,7 +267,7 @@ export default function B4() {
             {/* MOBILE  */}
             <div className="lg:hidden flex mt-10">
               <Swiper
-                onSwiper={(swiper) => (swiperInstance = swiper)}
+                // onSwiper={(swiper) => (swiperInstance = swiper)}
                 effect={"coverflow"}
                 grabCursor={true}
                 centeredSlides={true}

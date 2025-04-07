@@ -5,7 +5,6 @@ import i1 from "../../../public/body/b3-i1.png";
 import i2 from "../../../public/body/b3-i2.png";
 import i3 from "../../../public/body/b3-i3.png";
 import i4 from "../../../public/body/b3-i4.png";
-import { Swiper as SwiperCore } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
