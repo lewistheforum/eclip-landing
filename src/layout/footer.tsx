@@ -95,7 +95,7 @@ const Footer = () => {
               Investment Process
             </div>
           </div>
-          <div className="flex flex-row justify-center items-center space-x-4 lg:space-x-7 text-[#18181B] mt-5 text-sm lg:text-base">
+          {/* <div className="flex flex-row justify-center items-center space-x-4 lg:space-x-7 text-[#18181B] mt-5 text-sm lg:text-base">
             <Link
               href="/privacy-policy"
               target="_blank"
@@ -110,7 +110,7 @@ const Footer = () => {
             >
               Term And Conditions
             </Link>
-          </div>
+          </div> */}
         </motion.div>
         <motion.div
           ref={ref}
