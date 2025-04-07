@@ -3,25 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  /* --font-dirty-roma: "Super-Ocean-Personal-Use", sans-serif; */
+  --background: #f4f4f5;
+  --foreground: #f4f4f5;
+  --font-dirty-roma: "Caros", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #f4f4f5;
     --foreground: #ededed;
-    /* --font-dirty-roma: "Super-Ocean-Personal-Use", sans-serif; */
+    --font-dirty-roma: "Caros", sans-serif;
   }
 }
 
-/* font-face {
-  font-family: "Super-Ocean-Personal-Use";
-  src: url("./fonts/Super-Ocean-Personal-Use.ttf") format("truetype");
+@font-face {
+  font-family: "Caros";
+  src: url("./fonts/Caros.otf") format("truetype");
   font-weight: normal;
   font-style: normal;
-} */
+}
 
 @layer base {
   .font-outline-2 {
@@ -86,8 +86,179 @@
   animation-delay: 0.2s;
 }
 
+.custom-range {
+  -webkit-appearance: none; /* Chrome, Safari, Opera */
+  appearance: none;
+  width: 100%;
+  height: 4px; /* Reduced from 20px to better fit the 4px track */
+  background: transparent; /* Ensure the background doesn't interfere */
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+/* Track styles (Chrome, Safari, Opera) */
+.custom-range::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px; /* Already 4px, keeping it as is */
+  background: red;
+  border-radius: 2px;
+}
+
+/* Thumb styles (Chrome, Safari, Opera) */
+.custom-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #5458a6;
+  border: 2px solid #5458a6;
+  border-radius: 0; /* Remove default rounding */
+  border-radius: 50%;
+  /* transform: rotate(45deg); Diamond shape */
+  cursor: pointer;
+  margin-top: -5px; /* Adjusted to center the thumb on the 4px track */
+}
+
+/* Track styles (Firefox) */
+.custom-range::-moz-range-track {
+  width: 100%;
+  height: 4px; /* Already 4px, keeping it as is */
+  background: #d4d4d8; /* Gray track for unfilled portion */
+  border-radius: 2px;
+}
+
+/* Thumb styles (Firefox) */
+.custom-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: red;
+  border: 2px solid red;
+  border-radius: 0;
+  transform: rotate(45deg); /* Diamond shape */
+  cursor: pointer;
+}
+
+/* Track styles (IE/Edge) */
+.custom-range::-ms-track {
+  width: 100%;
+  height: 4px; /* Already 4px, keeping it as is */
+  background: #d4d4d8;
+  border-radius: 2px;
+  color: transparent; /* Hide default track */
+}
+
+/* Thumb styles (IE/Edge) */
+.custom-range::-ms-thumb {
+  width: 12px;
+  height: 12px;
+  background: red;
+  border: 2px solid red;
+  border-radius: 0;
+  transform: rotate(45deg); /* Diamond shape */
+  cursor: pointer;
+}
+
+/* Filled portion of the track (Firefox) */
+.custom-range::-moz-range-progress {
+  background: red;
+  height: 4px; /* Already 4px, keeping it as is */
+  border-radius: 2px;
+}
+
+/* Filled portion of the track (IE/Edge) */
+.custom-range::-ms-fill-lower {
+  background: red;
+  height: 4px; /* Already 4px, keeping it as is */
+  border-radius: 2px;
+}
+
+.slider {
+  /* slider */
+  --slider-width: 100%;
+  --slider-height: 6px;
+  --slider-bg: rgb(82, 82, 82);
+  --slider-border-radius: 999px;
+  /* level */
+  --level-color: linear-gradient(to right, #4d52a3, #c3afd5); /* Gradient */
+  --level-transition-duration: 0.1s;
+  /* icon */
+  --icon-margin: 15px;
+  --icon-color: var(--slider-bg);
+  --icon-size: 25px;
+  width: 100%;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+}
+
+.slider .volume {
+  display: inline-block;
+  vertical-align: top;
+  margin-right: var(--icon-margin);
+  color: var(--icon-color);
+  width: var(--icon-size);
+  height: auto;
+}
+
+.slider .level {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: var(--slider-width);
+  height: var(--slider-height);
+  background: var(--slider-bg); /* Default unfilled background */
+  overflow: hidden;
+  border-radius: var(--slider-border-radius);
+  transition: height var(--level-transition-duration);
+  cursor: inherit;
+}
+
+/* Webkit (Chrome/Safari) */
+.slider .level::-webkit-slider-runnable-track {
+  height: var(--slider-height);
+  border-radius: var(--slider-border-radius);
+}
+
+.slider .level::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px; /* Visible thumb */
+  height: 12px;
+  background: white; /* Customize as needed */
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: -3px; /* Center thumb on track */
+}
+
+/* Firefox */
+.slider .level::-moz-range-track {
+  height: var(--slider-height);
+  background: var(--slider-bg); /* Unfilled portion */
+  border-radius: var(--slider-border-radius);
+}
+
+.slider .level::-moz-range-progress {
+  height: var(--slider-height);
+  background: var(--level-color); /* Gradient for filled portion */
+  border-radius: var(--slider-border-radius);
+}
+
+.slider .level::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Hover effect */
+.slider:hover .level {
+  height: calc(var(--slider-height) * 2);
+}
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Caros", sans-serif;
 }

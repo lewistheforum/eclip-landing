@@ -1,14 +1,29 @@
-'use client'
+"use client";
 
 import Header from "@/layout/header";
 import Footer from "@/layout/footer";
 import B1 from "../b1";
+import { BackgroundBeamsWithCollision } from "@/components/ui/background-beams-with-collision";
+import B2 from "../b2";
+import B3 from "../b3";
+import B4 from "../b4";
+import B5 from "../b5";
+import B6 from "../b6";
+import B7 from "../b7";
 
 export default function HomeClient() {
   return (
     <div className="mx-auto min-h-screen max-w-[1990px]">
-      <Header />
+      <BackgroundBeamsWithCollision>
+        <Header />
+      </BackgroundBeamsWithCollision>
       <B1 />
+      <B2 />
+      <B3 />
+      <B4 />
+      <B5 />
+      <B6 />
+      <B7 />
       <Footer />
     </div>
   );

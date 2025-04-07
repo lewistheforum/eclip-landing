@@ -1,62 +1,116 @@
 "use client";
 
-import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
-// import hamburger from "../../public/hamburger.svg";
-// import Image from "next/image";
+import logo from "../../public/head/logo.png";
+import main from "../../public/head/main.jpeg";
+import x from "../../public/foot/x.png";
+import "@/styles/styles.css";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="text-white bg-red-500">
-      HEADER
-      {/* <div
-        onClick={() => setOpen(!open)}
-        className="md:hidden flex justify-end"
-      >
-        <Image src={hamburger} height={25} width={25} alt="Hamburger Menu" />
-      </div> */}
-      {open && (
-        <div className="fixed top-0 left-0 bottom-0 right-0 h-full w-full bg-white shadow-md z-20">
-          <div
-            onClick={() => setOpen(!open)}
-            className="text-black text-2xl flex justify-end pr-10 pt-5"
+    <div className="text-white">
+      <div className="flex flex-row justify-between items-center px-6 lg:px-32 py-5 border-b border-[#D4D4D8]">
+        <div>
+          <Image
+            src={logo}
+            alt=""
+            width={1000}
+            height={1000}
+            className="w-full h-10"
+          />
+        </div>
+        <div className="hidden lg:flex flex-row justify-center items-center space-x-7 text-[#18181B] pl-28">
+          <div className="cursor-pointer">Mission statement</div>
+          <div className="cursor-pointer">Our Story</div>
+          <div className="cursor-pointer">Investment Focus</div>
+          <div className="cursor-pointer">Our Investment</div>
+          <div className="cursor-pointer">Team</div>
+          <div className="cursor-pointer">Investment Process</div>
+        </div>
+        <div className="hidden lg:flex px-8 py-3 bg-[#101012] text-white rounded-xl cursor-pointer">
+          Submit Project
+        </div>
+        <div className="md:hidden flex justify-end">
+          <label className="burger" htmlFor="burger">
+            <input
+              type="checkbox"
+              id="burger"
+              checked={open}
+              onChange={() => setOpen(!open)}
+            />
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
+        </div>
+      </div>
+      <div className="flex flex-col justify-center items-center space-y-5 pt-20 pb-10 lg:pb-20">
+        <div className="text-3xl lg:text-7xl text-center">
+          <span
+            className=""
+            style={{
+              backgroundImage: "linear-gradient(to right, #4D52A3, #C3AFD5)",
+              backgroundClip: "text",
+              WebkitBackgroundClip: "text",
+              color: "transparent",
+              WebkitTextFillColor: "transparent",
+            }}
           >
-            <p>X</p>
+            Reinventing the Internet's{" "}
+          </span>{" "}
+          <br className="hidden lg:flex" />
+          <span className="text-[#3F3F46]">Core Infrastructure</span>
+        </div>
+        <div className="text-[#27272A] pb-10 text-center px-6">
+          Pioneering the decentralized digital infrastructure revolution
+        </div>
+        <div className="relative flex flex-col justify-center items-center space-y-5">
+          <Image
+            src={main}
+            alt=""
+            fill
+            priority
+            className="object-cover rounded-xl"
+          />
+          <div className="relative pt-28 pb-20 px-12 lg:px-[350px] flex flex-col justify-center items-center space-y-5 text-center">
+            <div className="px-10 py-3 bg-gradient-to-r from-[#4D52A3] to-[#C3AFD5] rounded-xl text-white font-bold text-lg lg:text-2xl">
+              FUNDING THE FUTURE
+              <br className="lg:hidden flex" /> OF FREE INTERNET
+            </div>
+            <div className="px-10 py-3 bg-white rounded-xl text-black text-base lg:text-sm">
+              Contact Us
+            </div>
           </div>
-          <ul className="flex flex-col space-y-10 py-10 px-5">
-            <li className="font-normal text-xl text-black">
-              <Link
-                href={process.env.NEXT_PUBLIC_DEXS_URL || "#"}
-                target="_blank"
-              >
-                Discovery
-              </Link>
-            </li>
-            <li className="font-normal text-xl text-black">
-              <Link
-                href={process.env.NEXT_PUBLIC_DEX_URL || "#"}
-                target="_blank"
-              >
-                About $BMoney
-              </Link>
-            </li>
-            <li className="font-normal text-xl text-black">
-              <Link
-                href={process.env.NEXT_PUBLIC_TELE_URL || "#"}
-                target="_blank"
-              >
-                TELEGRAM
-              </Link>
-            </li>
+        </div>
+      </div>
 
-            <li className="font-normal text-xl text-black">
-              <Link href={process.env.NEXT_PUBLIC_X_URL || "#"} target="_blank">
-                TWITTER
-              </Link>
-            </li>
-          </ul>
+      {open && (
+        <div className="fixed top-20 left-0 bottom-0 right-0 h-full w-full bg-[#f4f4f5] shadow-md z-20">
+          <div className="flex flex-col space-y-5 py-10 px-6 font-normal text-3xl text-black">
+            <div>Mission statement</div>
+            <div>Our Story</div>
+            <div>Investment Focus</div>
+            <div>Our Investment</div>
+            <div>Team</div>
+            <div>Investment Process</div>
+          </div>
+
+          <div className="flex flex-col justify-start items-start space-y-2 px-6">
+            <div className="text-[#A1A1AA] text-sm">Join Our Community</div>
+            <div>
+              {" "}
+              <Image
+                src={x}
+                alt=""
+                width={1000}
+                height={1000}
+                className="w-10 h-10"
+              />
+            </div>
+          </div>
         </div>
       )}
     </div>

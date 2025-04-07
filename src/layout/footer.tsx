@@ -1,11 +1,60 @@
-'use client'
+"use client";
+
+import Image from "next/image";
+import logo from "../../public/head/logo.png";
+import x from "../../public/foot/x.png";
 
 const Footer = () => {
   return (
-    <div className="text-black bg-yellow-400">
-      FOOTER
+    <div className="text-black pt-20">
+      <div className="flex flex-col justify-center items-center px-6 lg:px-32 pt-8 border-t border-[#D4D4D8]">
+        <div className="flex flex-col justify-center items-center space-y-5">
+          <div className="mb-3">
+            <Image
+              src={logo}
+              alt=""
+              width={1000}
+              height={1000}
+              className="w-16 h-16"
+            />
+          </div>
+          <div>
+            <Image
+              src={x}
+              alt=""
+              width={1000}
+              height={1000}
+              className="w-8 h-8"
+            />
+          </div>
+        </div>
+        <div className="flex flex-col lg:flex-row justify-center items-center space-x-7 text-[#18181B] mt-5 mb-5 font-semibold text-lg">
+          <div className="flex flex-row justify-center items-center space-x-4 lg:space-x-7 text-[#18181B] mt-5 text-sm lg:text-base">
+            <div>Mission statement</div>
+            <div>Our Story</div>
+            <div>Investment Focus</div>
+          </div>
+          <div className="flex flex-row justify-center items-center space-x-4 lg:space-x-7 text-[#18181B] mt-5 text-sm lg:text-base">
+            <div>Our Investment</div>
+            <div>Team</div>
+            <div>Investment Process</div>
+          </div>
+        </div>
+        <div
+          className="text-4xl lg:text-9xl font-semibold"
+          style={{
+            backgroundImage: "linear-gradient(to bottom, #737271, #F4F4F5 85%)",
+            backgroundClip: "text",
+            WebkitBackgroundClip: "text",
+            color: "transparent",
+            WebkitTextFillColor: "transparent",
+          }}
+        >
+          ECLIP FOUNDATION{" "}
+        </div>
+      </div>
     </div>
-  )
-}
+  );
+};
 
 export default Footer;
