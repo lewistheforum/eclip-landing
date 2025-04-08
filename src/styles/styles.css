@@ -284,3 +284,84 @@
   top: 28px;
   left: 5px;
 }
+.custom-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #d4d4d8; /* Default background for unfilled portion */
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+/* Webkit (Chrome, Safari) */
+.custom-range::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.custom-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #5458a6;
+  border: 2px solid #5458a6;
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: -4px; /* Adjusted to center on the 4px track */
+}
+
+/* Firefox */
+.custom-range::-moz-range-track {
+  width: 100%;
+  height: 4px;
+  background: #d4d4d8;
+  border-radius: 2px;
+}
+
+.custom-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #5458a6;
+  border: 2px solid #5458a6;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.custom-range::-moz-range-progress {
+  background: linear-gradient(to right, #4d52a3, #c3afd5);
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* IE/Edge */
+.custom-range::-ms-track {
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  border-color: transparent;
+  color: transparent;
+}
+
+.custom-range::-ms-thumb {
+  width: 12px;
+  height: 12px;
+  background: #5458a6;
+  border: 2px solid #5458a6;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.custom-range::-ms-fill-lower {
+  background: linear-gradient(to right, #4d52a3, #c3afd5);
+  height: 4px;
+  border-radius: 2px;
+}
+
+.custom-range::-ms-fill-upper {
+  background: #d4d4d8;
+  height: 4px;
+  border-radius: 2px;
+}

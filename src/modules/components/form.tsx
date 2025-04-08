@@ -8,6 +8,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import CompleteForm from "./complete-form";
+import "@/styles/styles.css";
 
 interface FormData {
   fullName: string;
@@ -59,22 +60,22 @@ const FundingApplicationForm = ({
   const rangeRef = useRef<HTMLInputElement>(null);
   const sliderRef = useRef<HTMLInputElement>(null);
 
-  // const handleFundingChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  //   const index = parseInt(e.target.value);
-  //   const dealSizes = ["$200K", "$500K", "$1M", "$5M", "$10M", "$15M"];
-  //   setFormData((prev) => ({
-  //     ...prev,
-  //     dealSize: dealSizes[index],
-  //   }));
-  // };
+  const handleFundingChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const index = parseInt(e.target.value);
+    const dealSizes = ["$200K", "$500K", "$1M", "$5M", "$10M", "$15M"];
+    setFormData((prev) => ({
+      ...prev,
+      dealSize: dealSizes[index],
+    }));
+  };
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (rangeRef.current) {
       const index = ["$200K", "$500K", "$1M", "$5M", "$10M", "$15M"].indexOf(
         formData.dealSize
       );
       const percentage = (index / 5) * 100;
-      rangeRef.current.style.background = `linear-gradient(to right, white 0%, white ${percentage}%, #4D52A3 ${percentage}%, #C3AFD5 100%)`;
+      rangeRef.current.style.background = `linear-gradient(to right, #4D52A3 0%, #C3AFD5 ${percentage}%, #d4d4d8 ${percentage}%, #d4d4d8 100%)`;
     }
   }, [formData.dealSize]);
 
@@ -310,30 +311,22 @@ const FundingApplicationForm = ({
                       <div>$10M</div>
                       <div>$15M</div>
                     </div>
-                    {/* <input
-                ref={rangeRef}
-                type="range"
-                min="0"
-                max="5"
-                value={["$100K", "$500K", "$1M", "$5M", "$10M", "$15M"].indexOf(
-                  formData.dealSize
-                )}
-                onChange={handleFundingChange}
-                // className="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer accent-white"
-                className="custom-range h-2 accent-white"
-              /> */}
-
-                    <div className="slider">
-                      {/* <span className="volume">🔊</span> */}
-                      <input
-                        ref={sliderRef}
-                        type="range"
-                        className="level"
-                        min="0"
-                        max="100"
-                        defaultValue="50"
-                      />
-                    </div>
+                    <input
+                      ref={rangeRef}
+                      type="range"
+                      min="0"
+                      max="5"
+                      value={[
+                        "$200K",
+                        "$500K",
+                        "$1M",
+                        "$5M",
+                        "$10M",
+                        "$15M",
+                      ].indexOf(formData.dealSize)}
+                      onChange={handleFundingChange}
+                      className="custom-range w-full"
+                    />
                   </div>
                 </div>
                 <div className="mb-6">
