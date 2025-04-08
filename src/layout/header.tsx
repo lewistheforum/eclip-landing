@@ -76,9 +76,13 @@ export default function Header() {
             Investment Process
           </div>
         </div>
-        <div className="hidden lg:flex px-8 py-3 bg-[#101012] text-white rounded-xl cursor-pointer">
+        <FundingApplicationForm
+          text="Submit Project"
+          styleProps="bg-[#101012] text-white"
+        />
+        {/* <div className="hidden lg:flex px-8 py-3 bg-[#101012] text-white rounded-xl cursor-pointer">
           Submit Project
-        </div>
+        </div> */}
         <div className="md:hidden flex justify-end">
           <label className="burger" htmlFor="burger">
             <input
@@ -136,7 +140,10 @@ export default function Header() {
               <br className="lg:hidden flex" /> OF FREE INTERNET */}
               <HyperText>FUNDING THE FUTURE OF FREE INTERNET</HyperText>
             </div>
-            <FundingApplicationForm styleProps="bg-white text-black text-base lg:text-sm" />
+            <FundingApplicationForm
+              text="Contact Us"
+              styleProps="bg-white text-black text-base lg:text-sm"
+            />
           </div>
         </motion.div>
       </div>

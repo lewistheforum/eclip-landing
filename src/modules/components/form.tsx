@@ -20,7 +20,13 @@ interface FormData {
   dealSize: string;
 }
 
-const FundingApplicationForm = ({ styleProps }: { styleProps: string }) => {
+const FundingApplicationForm = ({
+  styleProps,
+  text,
+}: {
+  text: string;
+  styleProps: string;
+}) => {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isCompleteOpen, setIsCompleteOpen] = useState(false);
 
@@ -160,7 +166,7 @@ const FundingApplicationForm = ({ styleProps }: { styleProps: string }) => {
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
         <DialogTrigger asChild>
           <div className={`cursor-pointer px-8 py-3 ${styleProps} rounded-xl`}>
-            Contact Us
+            {text}
           </div>
         </DialogTrigger>
         <DialogContent className="sm:max-w-[825px]">

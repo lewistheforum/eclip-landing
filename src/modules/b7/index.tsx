@@ -56,7 +56,10 @@ export default function B7() {
             internet truly accessible to all.
           </div>
           <div className="flex">
-            <FundingApplicationForm styleProps="bg-black text-white" />
+            <FundingApplicationForm
+              text="Contact Us"
+              styleProps="bg-black text-white"
+            />
           </div>
         </motion.div>
       </div>
