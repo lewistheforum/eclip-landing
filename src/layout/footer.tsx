@@ -81,12 +81,12 @@ const Footer = () => {
             >
               Our Investment
             </div>
-            <div
+            {/* <div
               className="cursor-pointer text-center"
               onClick={() => scrollToSection("team")}
             >
               Team
-            </div>
+            </div> */}
             <div
               className="cursor-pointer text-center"
               onClick={() => scrollToSection("process")}

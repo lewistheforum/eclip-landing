@@ -83,16 +83,17 @@ export default function B6() {
             animate={isInView ? { y: 0, opacity: 1 } : {}}
             transition={{ duration: 1, ease: "easeIn", delay: index * 0.2 }}
             key={index}
-            className="flex flex-row gap-5 border border-[#A1A1AA] text-[#101012] rounded-xl py-3 px-5 hover:scale-105 transition-transform duration-500 ease-in-out cursor-pointer"
           >
-            <div className="flex justify-center items-center">
-              <div className="text-xl font-semibold flex py-3 px-5 border border-[#A1A1AA] rounded-full text-[#101012]">
-                {item.number}
+            <div className="flex flex-row gap-5 border border-[#A1A1AA] text-[#101012] rounded-xl py-3 px-5 hover:scale-105 transition-transform duration-500 ease-in-out cursor-pointer">
+              <div className="flex justify-center items-center">
+                <div className="text-xl font-semibold flex py-3 px-5 border border-[#A1A1AA] rounded-full text-[#101012]">
+                  {item.number}
+                </div>
               </div>
-            </div>
-            <div>
-              <div className="text-xl font-semibold mb-2">{item.title}</div>
-              <div className="text-lg">{item.content}</div>
+              <div>
+                <div className="text-xl font-semibold mb-2">{item.title}</div>
+                <div className="text-lg">{item.content}</div>
+              </div>
             </div>
           </motion.div>
         ))}

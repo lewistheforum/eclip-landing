@@ -63,12 +63,12 @@ export default function Header() {
           >
             Our Investment
           </div>
-          <div
+          {/* <div
             className="cursor-pointer"
             onClick={() => scrollToSection("team")}
           >
             Team
-          </div>
+          </div> */}
           <div
             className="cursor-pointer"
             onClick={() => scrollToSection("process")}
@@ -176,14 +176,14 @@ export default function Header() {
             >
               Our Investment
             </div>
-            <div
+            {/* <div
               onClick={() => {
                 scrollToSection("team");
                 setOpen(false);
               }}
             >
               Team
-            </div>
+            </div> */}
             <div
               onClick={() => {
                 scrollToSection("process");
