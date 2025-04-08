@@ -21,7 +21,7 @@ export default function HomeClient() {
       <B2 />
       <B3 />
       <B4 />
-      <B5 />
+      {/* <B5 /> */}
       <B6 />
       <B7 />
       <Footer />
