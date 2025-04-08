@@ -10,6 +10,7 @@ import FundingApplicationForm from "@/modules/components/form";
 import { motion, useInView } from "framer-motion";
 import { TypingAnimation } from "@/components/ui/typing-animation";
 import { HyperText } from "@/components/ui/hyper";
+import Link from "next/link";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -203,7 +204,7 @@ export default function Header() {
 
           <div className="flex flex-col justify-start items-start space-y-2 px-6">
             <div className="text-[#A1A1AA] text-sm">Join Our Community</div>
-            <div>
+            <Link href="https://x.com/eclipfoundation" target="_blank">
               {" "}
               <Image
                 src={x}
@@ -212,7 +213,7 @@ export default function Header() {
                 height={1000}
                 className="w-10 h-10"
               />
-            </div>
+            </Link>
           </div>
         </div>
       )}

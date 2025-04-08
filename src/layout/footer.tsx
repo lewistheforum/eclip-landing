@@ -5,6 +5,7 @@ import logo from "../../public/head/logo.png";
 import x from "../../public/foot/x.png";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import Link from "next/link";
 
 const Footer = () => {
   const scrollToSection = (sectionId: string) => {
@@ -38,13 +39,15 @@ const Footer = () => {
             animate={isInView ? { y: 0, opacity: 1 } : {}}
             transition={{ duration: 1, ease: "easeIn", delay: 0.4 }}
           >
-            <Image
-              src={x}
-              alt=""
-              width={1000}
-              height={1000}
-              className="w-8 h-8"
-            />
+            <Link href="https://x.com/eclipfoundation" target="_blank">
+              <Image
+                src={x}
+                alt=""
+                width={1000}
+                height={1000}
+                className="w-8 h-8"
+              />
+            </Link>
           </motion.div>
         </div>
         <motion.div
