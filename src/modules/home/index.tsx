@@ -7,7 +7,6 @@ import { BackgroundBeamsWithCollision } from "@/components/ui/background-beams-w
 import B2 from "../b2";
 import B3 from "../b3";
 import B4 from "../b4";
-import B5 from "../b5";
 import B6 from "../b6";
 import B7 from "../b7";
 
